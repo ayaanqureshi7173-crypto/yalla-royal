@@ -1,145 +1,229 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>YALLA ROYAL</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#100923;color:white;font-family:Arial,sans-serif}
-header{padding:18px;background:#24113f;text-align:center;border-bottom:2px solid gold}
-header h1{color:gold;margin:0}
-header p{margin:5px;color:#d7c3ee;font-size:12px}
-.balance{color:#ffd66b;margin-top:8px}
-main{max-width:550px;margin:auto;padding:15px 15px 90px}
-.page{display:none}.page.active{display:block}
-.banner{padding:20px;border-radius:18px;background:linear-gradient(120deg,#7136a0,#251344);margin-bottom:16px;border:1px solid #b88bdf}
-.banner h2{color:#ffdc78;margin:0 0 7px}
-.game{height:115px;border-radius:18px;margin:12px 0;padding:15px;display:flex;align-items:center;justify-content:space-between;border:1px solid #ffffff55}
-.game h2{margin:0 0 7px}.game p{font-size:12px;margin:0 0 12px}
-.classic{background:linear-gradient(120deg,#087b63,#36b77b)}
-.quick{background:linear-gradient(120deg,#145a9c,#26b8d5)}
-.arrow{background:linear-gradient(120deg,#75318f,#d54f9b)}
-.ink{background:linear-gradient(120deg,#9b4b20,#e5a044)}
-.art{font-size:55px}
-button{border:0;border-radius:20px;padding:9px 17px;background:#ffd36b;color:#321548;font-weight:bold}
-.row{display:flex;align-items:center;justify-content:space-between;padding:14px;margin:10px 0;background:#291744;border:1px solid #63447f;border-radius:14px}
-.row small{display:block;color:#c9b9dc;margin-top:5px}
-.gifts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.gift{text-align:center;background:#291744;padding:18px 8px;border-radius:15px;border:1px solid #654984}
-.gift span{font-size:38px}.gift b{display:block;margin:7px}
-input{width:100%;padding:12px;border-radius:10px;background:#160d2c;border:1px solid #765394;color:white;margin:8px 0}
-.profile{text-align:center;background:#291744;border-radius:18px;padding:25px}
-.avatar{font-size:55px}
-.notice{background:#382749;border:1px solid #8d7048;padding:12px;border-radius:12px;color:#f5dfa8;font-size:12px;line-height:1.5;margin-top:15px}
-nav{position:fixed;bottom:0;left:0;width:100%;display:flex;justify-content:space-around;background:#1c1032;border-top:1px solid #765394;padding:10px 2px}
-nav button{background:none;color:#d4c5e7;padding:5px;font-size:11px}
-nav button.active{color:gold}
-nav span{display:block;font-size:21px;margin-bottom:3px}
+body{margin:0;background:#170b2e;color:white;font-family:Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(110deg,#30104e,#713b8b);padding:15px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #d7ae54}
+.logo{font-size:21px;font-weight:900;color:#ffdf82}
+.balance{background:#4b2867;border-radius:20px;padding:9px 12px;color:#ffe18a}
+.page{display:none;padding:15px 14px 100px;min-height:90vh}
+.page.active{display:block}
+.heading{font-size:21px;color:#ffda79;font-weight:bold;margin:8px 0 18px}
+.subheading{font-weight:bold;color:#ffdc86;margin:20px 0 12px}
+.game{display:flex;align-items:center;gap:12px;padding:15px;margin:13px 0;border-radius:18px;background:linear-gradient(110deg,#65398a,#301548);border:1px solid #a47abd}
+.game-icon{font-size:42px;width:58px;text-align:center}
+.game-info{flex:1}
+.game-info strong{font-size:16px}
+.game-info small{display:block;color:#ddc9eb;margin-top:7px}
+.gold{border:0;border-radius:20px;padding:10px 15px;background:linear-gradient(90deg,#eeb444,#ffe49a);color:#321347;font-weight:bold}
+.tabs{display:flex;gap:8px;margin:12px 0}
+.tabs button{flex:1;padding:11px 3px;border-radius:12px;border:1px solid #81549e;background:#392052;color:white;font-weight:bold}
+.tabs button.active{background:linear-gradient(90deg,#eeb444,#ffe49a);color:#321347}
+.countries{display:flex;gap:9px;overflow-x:auto;padding:8px 0 15px}
+.country{min-width:70px;text-align:center;background:#392052;border:1px solid #79529a;border-radius:13px;padding:10px 5px;font-size:12px}
+.country span{display:block;font-size:25px;margin-bottom:5px}
+.room{display:flex;align-items:center;gap:10px;padding:13px;margin:12px 0;border-radius:17px;background:linear-gradient(110deg,#59317b,#28133f);border:1px solid #9063ad}
+.room-icon{width:57px;height:60px;flex-shrink:0;border-radius:13px;background:#8051a0;display:grid;place-items:center;font-size:31px}
+.room-info{flex:1;min-width:0}
+.room-info strong{font-size:14px}
+.room-info small{display:block;color:#ddc9eb;margin-top:6px;font-size:11px}
+.tag{display:inline-block;background:#79529b;padding:4px 7px;border-radius:7px;font-size:10px;margin-top:5px}
+.join{border:0;border-radius:20px;padding:10px 12px;background:linear-gradient(90deg,#efb642,#ffe59b);font-weight:bold;color:#321345}
+.create{width:100%;padding:15px;border:0;border-radius:25px;background:linear-gradient(90deg,#efb642,#ffe59b);color:#321345;font-size:16px;font-weight:bold;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.item{background:linear-gradient(140deg,#603784,#2c1645);border:1px solid #9369ae;border-radius:16px;text-align:center;padding:18px 8px}
+.item .emoji{font-size:36px}
+.item strong{display:block;margin:9px 0}
+.item button{background:#ffda79;color:#321345;border:0;border-radius:18px;padding:8px 14px;font-weight:bold}
+.vip-card{background:linear-gradient(120deg,#603784,#28133f);border:1px solid #c49a55;padding:18px;border-radius:17px;margin:12px 0;display:flex;justify-content:space-between;align-items:center}
+.profile{text-align:center;background:linear-gradient(140deg,#603784,#28133f);padding:25px;border-radius:20px;border:1px solid #a77bc1}
+.avatar{font-size:65px}
+.profile button{background:#ffda79;color:#321345;border:0;border-radius:18px;padding:10px 15px;margin:5px;font-weight:bold}
+input,select{width:100%;padding:13px;border:1px solid #a77bc1;background:#321a4b;color:white;border-radius:10px;margin:7px 0}
+.panel{background:#382052;border:1px solid #8659a5;padding:16px;border-radius:16px;margin:12px 0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#210e38;border-top:1px solid #81549f;display:flex;justify-content:space-around;padding:9px 2px calc(9px + env(safe-area-inset-bottom));z-index:10}
+nav button{border:0;background:none;color:#d8c2e9;font-size:11px;font-weight:bold;flex:1}
+nav button span{display:block;font-size:22px;margin-bottom:4px}
+nav button.active{color:#ffda79}
+.note{text-align:center;color:#bda9d0;font-size:11px;margin:18px 0}
 </style>
 </head>
 <body>
+
 <header>
-<h1>👑 YALLA ROYAL</h1>
-<p>PLAY • CHAT • ENJOY</p>
-<div class="balance">💎 <span id="diamonds">1000</span> DIAMONDS</div>
+ <div class="logo">👑 YALLA ROYAL</div>
+ <div class="balance">💎 <span id="diamonds">1000</span></div>
 </header>
 
-<main>
+<!-- GAMES -->
 <section id="games" class="page active">
-<div class="banner"><h2>WELCOME ROYAL PLAYER!</h2>Choose your favourite game and enjoy.</div>
-<h3>🎮 GAMES</h3>
-<div class="game classic"><div><h2>CLASSIC LUDO</h2><p>Traditional Ludo game</p><button onclick="demo('Classic Ludo')">PLAY NOW</button></div><div class="art">🎲</div></div>
-<div class="game quick"><div><h2>QUICK LUDO</h2><p>Fast game mode</p><button onclick="demo('Quick Ludo')">PLAY NOW</button></div><div class="art">⚡</div></div>
-<div class="game arrow"><div><h2>ARROW</h2><p>Challenge your friends</p><button onclick="demo('Arrow')">PLAY NOW</button></div><div class="art">🏹</div></div>
-<div class="game ink"><div><h2>PRIVATE INK BOX</h2><p>Private game mode</p><button onclick="demo('Private Ink Box')">PLAY NOW</button></div><div class="art">🎯</div></div>
+ <div class="heading">🎮 Royal Games</div>
+ <div class="game"><div class="game-icon">🎲</div><div class="game-info"><strong>Classic Ludo</strong><small>Play with friends · 2 or 4 players</small></div><button class="gold" onclick="demo('Classic Ludo')">PLAY</button></div>
+ <div class="game"><div class="game-icon">⚡</div><div class="game-info"><strong>Quick Ludo</strong><small>Fast game · Quick fun</small></div><button class="gold" onclick="demo('Quick Ludo')">PLAY</button></div>
+ <div class="game"><div class="game-icon">🏹</div><div class="game-info"><strong>Arrow</strong><small>Challenge your friends</small></div><button class="gold" onclick="demo('Arrow')">PLAY</button></div>
+ <div class="game"><div class="game-icon">📦</div><div class="game-info"><strong>Private Ink Box</strong><small>Private game experience</small></div><button class="gold" onclick="demo('Private Ink Box')">PLAY</button></div>
+ <div class="note">YALLA ROYAL · Let the royal games begin!</div>
 </section>
 
+<!-- ROOMS -->
 <section id="rooms" class="page">
-<div class="banner"><h2>🎤 ROYAL VOICE ROOMS</h2>Meet friends and enjoy together.</div>
-<h3>POPULAR ROOMS</h3>
-<input id="roomNo" placeholder="Enter room number">
-<button onclick="joinRoom()">JOIN ROOM</button>
-<div class="row">🎙️ <div>Royal Friends<small>Room #1001 • 8/15 seats</small></div><button onclick="room('1001')">JOIN</button></div>
-<div class="row">🎵 <div>Music & Chat<small>Room #1002 • 5/15 seats</small></div><button onclick="room('1002')">JOIN</button></div>
-<div class="row">👑 <div>VIP Lounge<small>Room #1003 • 11/15 seats</small></div><button onclick="room('1003')">JOIN</button></div>
-<div class="row">💬 <div>New Friends<small>Room #1004 • 3/15 seats</small></div><button onclick="room('1004')">JOIN</button></div>
-<div class="notice">Voice rooms abhi design demo hain. Live microphone aur voice chat ke liye voice server connect karna zaroori hai.</div>
+ <div class="heading">🎙️ Royal Voice Rooms</div>
+ <div class="tabs" id="roomTabs">
+  <button class="active" onclick="roomTab(this,'hot')">🔥 Hot</button>
+  <button onclick="roomTab(this,'new')">✨ New</button>
+  <button onclick="roomTab(this,'mine')">🏠 My Rooms</button>
+ </div>
+ <div class="countries">
+  <div class="country"><span>🌍</span>All</div>
+  <div class="country"><span>🇦🇪</span>UAE</div>
+  <div class="country"><span>🇵🇰</span>Pakistan</div>
+  <div class="country"><span>🇮🇳</span>India</div>
+  <div class="country"><span>🇸🇦</span>Saudi</div>
+  <div class="country"><span>🇧🇩</span>Bangladesh</div>
+ </div>
+ <div class="subheading">🎤 Popular Voice Rooms</div>
+ <div id="roomList">
+  <div class="room" data-cat="hot"><div class="room-icon">🎤</div><div class="room-info"><strong>Royal Friends Club</strong><small>🇦🇪 UAE · Room 258641</small><span class="tag">🎙️ Voice · Public</span><small>👥 8/15 players</small></div><button class="join" onclick="joinRoom('258641')">JOIN</button></div>
+  <div class="room" data-cat="hot"><div class="room-icon">🎵</div><div class="room-info"><strong>Music & Masti</strong><small>🇵🇰 Pakistan · Room 639214</small><span class="tag">🎙️ Voice · Public</span><small>👥 12/15 players</small></div><button class="join" onclick="joinRoom('639214')">JOIN</button></div>
+  <div class="room" data-cat="new"><div class="room-icon">🌹</div><div class="room-info"><strong>Royal Love Room</strong><small>🇮🇳 India · Room 741852</small><span class="tag">🎙️ Voice · Public</span><small>👥 5/15 players</small></div><button class="join" onclick="joinRoom('741852')">JOIN</button></div>
+  <div class="room" data-cat="new"><div class="room-icon">👑</div><div class="room-info"><strong>VIP Royal Lounge</strong><small>🇦🇪 UAE · Room 963852</small><span class="tag">🔒 Private</span><small>👥 3/15 players</small></div><button class="join" onclick="joinRoom('963852')">JOIN</button></div>
+ </div>
+ <button class="create" onclick="createRoom()">＋ CREATE YOUR ROOM</button>
+ <div class="note">Demo rooms · Real online voice chat needs a server.</div>
 </section>
 
+<!-- GIFTS -->
 <section id="gifts" class="page">
-<div class="banner"><h2>🎁 ROYAL GIFT STORE</h2>Send beautiful gifts to friends.</div>
-<div class="gifts">
-<div class="gift"><span>🌹</span><b>Rose • 💎10</b><button onclick="gift(10)">SEND</button></div>
-<div class="gift"><span>💐</span><b>Bouquet • 💎50</b><button onclick="gift(50)">SEND</button></div>
-<div class="gift"><span>❤️</span><b>Heart • 💎100</b><button onclick="gift(100)">SEND</button></div>
-<div class="gift"><span>🧸</span><b>Teddy • 💎250</b><button onclick="gift(250)">SEND</button></div>
-<div class="gift"><span>💍</span><b>Ring • 💎500</b><button onclick="gift(500)">SEND</button></div>
-<div class="gift"><span>🏰</span><b>Castle • 💎900</b><button onclick="gift(900)">SEND</button></div>
-</div>
-<div class="notice">Gifts aur diamonds abhi demo hain. Real transfer aur payment ke liye secure backend chahiye.</div>
+ <div class="heading">🎁 Royal Gift Store</div>
+ <div class="grid">
+  <div class="item"><div class="emoji">🌹</div><strong>Rose</strong><p>10 💎</p><button onclick="gift('Rose',10)">SEND</button></div>
+  <div class="item"><div class="emoji">💐</div><strong>Bouquet</strong><p>50 💎</p><button onclick="gift('Bouquet',50)">SEND</button></div>
+  <div class="item"><div class="emoji">❤️</div><strong>Heart</strong><p>100 💎</p><button onclick="gift('Heart',100)">SEND</button></div>
+  <div class="item"><div class="emoji">🧸</div><strong>Teddy</strong><p>200 💎</p><button onclick="gift('Teddy',200)">SEND</button></div>
+  <div class="item"><div class="emoji">💍</div><strong>Ring</strong><p>500 💎</p><button onclick="gift('Ring',500)">SEND</button></div>
+  <div class="item"><div class="emoji">🏰</div><strong>Castle</strong><p>1000 💎</p><button onclick="gift('Castle',1000)">SEND</button></div>
+  <div class="item"><div class="emoji">🦁</div><strong>Lion</strong><p>2000 💎</p><button onclick="gift('Lion',2000)">SEND</button></div>
+  <div class="item"><div class="emoji">🐉</div><strong>Dragon</strong><p>5000 💎</p><button onclick="gift('Dragon',5000)">SEND</button></div>
+ </div>
+ <div class="note">Gift sending is a local demo. No real diamonds are transferred.</div>
 </section>
 
+<!-- VIP -->
 <section id="vip" class="page">
-<div class="banner"><h2>👑 ROYAL VIP</h2>Five royal crown levels.</div>
-<div class="row">🥉 <div><b>ROYAL CROWN 1</b><small>Bronze Royal Member</small></div></div>
-<div class="row">🥈 <div><b>ROYAL CROWN 2</b><small>Silver Royal Member</small></div></div>
-<div class="row">🥇 <div><b>ROYAL CROWN 3</b><small>Gold Royal Member</small></div></div>
-<div class="row">💎 <div><b>ROYAL CROWN 4</b><small>Diamond Royal Member</small></div></div>
-<div class="row">👑 <div><b>ROYAL CROWN 5</b><small>King Royal Member</small></div></div>
+ <div class="heading">👑 Royal VIP & Crown</div>
+ <div class="vip-card"><strong>🥉 Crown Level 1</strong><span>VIP 1</span></div>
+ <div class="vip-card"><strong>🥈 Crown Level 2</strong><span>VIP 2</span></div>
+ <div class="vip-card"><strong>🥇 Crown Level 3</strong><span>VIP 3</span></div>
+ <div class="vip-card"><strong>💎 Crown Level 4</strong><span>VIP 4</span></div>
+ <div class="vip-card"><strong>👑 Crown Level 5</strong><span>VIP 5</span></div>
+ <div class="note">VIP membership and benefits will need backend and payment integration.</div>
 </section>
 
+<!-- PROFILE -->
 <section id="profile" class="page">
-<div class="profile">
-<div class="avatar">👤</div>
-<h2>Guest Player</h2>
-<p>Player ID: Coming Soon</p>
-<p>Level: 1</p>
-<p>Diamonds: <span id="profileDiamonds">1000</span></p>
-<p>Crown: None</p>
-</div>
-<h3>💎 SPECIAL PLAYER ID</h3>
-<div class="row">2-Digit Special ID <small>Unique number</small></div>
-<div class="row">4-Digit Special ID <small>Unique number</small></div>
-<input id="specialID" placeholder="Enter special ID">
-<button onclick="demo('Special ID request')">REQUEST ID</button>
-<div class="notice">Special IDs owner ke control mein honge. Ye form abhi demo hai; real owner verification server par banegi.</div>
+ <div class="heading">👤 My Profile</div>
+ <div class="profile">
+  <div class="avatar">👑</div>
+  <h2 id="playerName">Guest Player</h2>
+  <p>Player ID: <strong>Coming Soon</strong></p>
+  <p>Level 1 · Royal Member</p>
+  <p>💎 <span id="profileDiamonds">1000</span></p>
+  <button onclick="editName()">EDIT PROFILE</button>
+ </div>
+ <div class="panel">
+  <h3>⭐ Player Level</h3>
+  <p>Level 1 / 70</p>
+  <p>Royal journey begins here!</p>
+ </div>
+ <div class="panel">
+  <h3>💎 My Wallet</h3>
+  <p>Diamond balance: <span id="walletDiamonds">1000</span></p>
+ </div>
+ <div class="panel">
+  <h3>🔢 Special Royal ID</h3>
+  <p>Special 2-digit ID: 50,000 💎</p>
+  <button class="gold" onclick="buyID(50000,2)">BUY 2-DIGIT ID</button>
+  <p>Special 4-digit ID: 10,000 💎</p>
+  <button class="gold" onclick="buyID(10000,4)">BUY 4-DIGIT ID</button>
+  <p class="note">Special numbers are demo only. Real unique IDs need secure owner-controlled server logic.</p>
+ </div>
 </section>
-</main>
 
 <nav>
-<button class="active" onclick="show('games',this)"><span>🎮</span>GAMES</button>
-<button onclick="show('rooms',this)"><span>🎤</span>ROOMS</button>
-<button onclick="show('gifts',this)"><span>🎁</span>GIFTS</button>
-<button onclick="show('vip',this)"><span>👑</span>VIP</button>
-<button onclick="show('profile',this)"><span>👤</span>PROFILE</button>
+ <button class="active" onclick="showPage('games',this)"><span>🎮</span>Games</button>
+ <button onclick="showPage('rooms',this)"><span>🎙️</span>Rooms</button>
+ <button onclick="showPage('gifts',this)"><span>🎁</span>Gifts</button>
+ <button onclick="showPage('vip',this)"><span>👑</span>VIP</button>
+ <button onclick="showPage('profile',this)"><span>👤</span>Profile</button>
 </nav>
 
 <script>
 let diamonds=1000;
-function show(id,btn){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-window.scrollTo(0,0);
+let usedIDs=[];
+function updateBalance(){
+ document.getElementById('diamonds').textContent=diamonds;
+ document.getElementById('profileDiamonds').textContent=diamonds;
+ document.getElementById('walletDiamonds').textContent=diamonds;
 }
-function demo(name){alert(name+' selected! Real online feature needs backend connection.');}
-function room(n){alert('Room '+n+' selected. Live voice server is not connected yet.');}
-function joinRoom(){
-let n=document.getElementById('roomNo').value.trim();
-if(!n){alert('Room number enter karo');return;}
-room(n);
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ window.scrollTo(0,0);
 }
-function gift(cost){
-if(diamonds<cost){alert('Diamonds kam hain');return;}
-diamonds-=cost;
-document.getElementById('diamonds').textContent=diamonds;
-document.getElementById('profileDiamonds').textContent=diamonds;
-alert('Demo gift selected. Real gift send nahi hua.');
+function demo(name){alert(name+' selected! Online multiplayer will be connected later.');}
+function roomTab(btn,cat){
+ document.querySelectorAll('#roomTabs button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ document.querySelectorAll('#roomList .room').forEach(r=>{
+  r.style.display=cat==='mine'?'none':(r.dataset.cat===cat?'flex':'none');
+ });
 }
+function joinRoom(number){
+ if(number==='963852'){
+  let pass=prompt('Enter room password');
+  if(pass===null)return;
+  alert('Private room demo. Password verification is not connected yet.');
+ }else{
+  alert('Room '+number+' selected. Online room connection will be added later.');
+ }
+}
+function createRoom(){
+ let name=prompt('Enter room name');
+ if(name&&name.trim())alert('Room '+name+' request created in demo only. Real room creation needs a server.');
+}
+function gift(name,cost){
+ let receiver=prompt('Enter receiver player ID');
+ if(!receiver)return;
+ if(diamonds<cost){alert('Not enough diamonds!');return;}
+ diamonds-=cost;
+ updateBalance();
+ alert(name+' gift demo sent to player '+receiver+'.');
+}
+function editName(){
+ let n=prompt('Enter player name');
+ if(n&&n.trim())document.getElementById('playerName').textContent=n;
+}
+function buyID(cost,digits){
+ if(diamonds<cost){alert('Not enough diamonds!');return;}
+ let id=prompt('Enter your '+digits+' digit special ID');
+ if(!id||!new RegExp('^\\d{'+digits+'}$').test(id)){
+  alert('Please enter exactly '+digits+' digits.');
+  return;
+ }
+ if(usedIDs.includes(id)){alert('This demo ID has already been used.');return;}
+ usedIDs.push(id);
+ diamonds-=cost;
+ updateBalance();
+ alert('Demo ID '+id+' assigned. Real unique ID ownership needs a secure server.');
+}
+updateBalance();
 </script>
 </body>
 </html>
