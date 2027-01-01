@@ -59,7 +59,83 @@ nav button{background:none;color:white;padding:5px;font-size:11px}
 </div>
 <h3>ROYAL FEATURES</h3>
 <div class="grid">
-<div class="card"><div class="art">🎲</div><b>ROYAL LUDO</b><button onclick="alert('Online game server required')">PLAY</button></div>
+<div class="card"><div class="art">🎲</div><b>ROYAL LUDO</b><button onclick="alert('Online game server required')">PLAY</button></div>      
+<section id="specialid" class="page">
+<div class="banner">
+<h2>👑 ROYAL SPECIAL ID</h2>
+<p>Choose your lucky number!</p>
+</div>
+
+<div class="info">
+<h3>💎 2 DIGIT SPECIAL ID</h3>
+<p>Price: 50,000 Diamonds</p>
+<input id="id2" type="number" min="10" max="99" placeholder="Enter 2 digit number">
+<button onclick="buyRoyalID('id2',2,50000)">BUY ID</button>
+</div>
+
+<div class="info">
+<h3>💎 4 DIGIT SPECIAL ID</h3>
+<p>Price: 10,000 Diamonds</p>
+<input id="id4" type="number" min="1000" max="9999" placeholder="Enter 4 digit number">
+<button onclick="buyRoyalID('id4',4,10000)">BUY ID</button>
+</div>
+
+<div class="info">
+<h3>👑 OWNER SPECIAL CONTROL</h3>
+<p>Owner can assign a free special number to a player.</p>
+<input id="ownerplayer" placeholder="Player ID">
+<input id="ownernumber" type="number" placeholder="Special number">
+<button onclick="ownerAssignID()">FREE ASSIGN</button>
+</div>
+
+<div class="info" id="idmessage">
+Your special ID will appear here.
+</div>
+</section>
+
+<script>
+let royalDiamonds = 0;
+let usedRoyalIDs = [];
+
+function buyRoyalID(inputId,digits,price){
+let number=document.getElementById(inputId).value;
+let msg=document.getElementById('idmessage');
+
+if(number.length!==digits){
+msg.innerText='Please enter exactly '+digits+' digits.';
+return;
+}
+if(usedRoyalIDs.includes(number)){
+msg.innerText='This number is already taken!';
+return;
+}
+if(royalDiamonds<price){
+msg.innerText='Not enough diamonds! Required: '+price;
+return;
+}
+royalDiamonds-=price;
+usedRoyalIDs.push(number);
+msg.innerText='Congratulations! Your Special ID is '+number;
+}
+
+function ownerAssignID(){
+let player=document.getElementById('ownerplayer').value;
+let number=document.getElementById('ownernumber').value;
+let msg=document.getElementById('idmessage');
+
+if(!player || !number){
+msg.innerText='Enter player ID and special number.';
+return;
+}
+if(usedRoyalIDs.includes(number)){
+msg.innerText='This number is already taken!';
+return;
+}
+usedRoyalIDs.push(number);
+msg.innerText='Demo assignment: '+number+' assigned to '+player;
+}
+</script>
+                                
 <div class="card"><div class="art">🎤</div><b>MIC ROOMS</b><button onclick="show('rooms')">ENTER</button></div>
 <div class="card"><div class="art">🎁</div><b>GIFT STORE</b><button onclick="show('gifts')">OPEN</button></div>
 <div class="card"><div class="art">👑</div><b>VIP CLUB</b><button onclick="show('vip')">ENTER</button></div>
