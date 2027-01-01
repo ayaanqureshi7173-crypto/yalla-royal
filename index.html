@@ -55,6 +55,47 @@ nav button.active{color:#ffda79}
 </head>
 <body>
 
+<div id="createRoomBox" style="display:none;background:#241044;color:white;padding:20px;border-radius:15px;margin:15px;">
+  <h2>Create Your Room 👑</h2>
+
+  <input id="roomName" placeholder="Room Name" style="padding:12px;width:90%;margin:6px;">
+
+  <select id="roomType" style="padding:12px;width:95%;margin:6px;">
+    <option value="Public">Public Room</option>
+    <option value="Private">Private Room</option>
+  </select>
+
+  <input id="roomPassword" placeholder="Room Password (Private)" style="padding:12px;width:90%;margin:6px;">
+
+  <select id="micSeats" style="padding:12px;width:95%;margin:6px;">
+    <option value="10">10 Mic Seats</option>
+    <option value="15">15 Mic Seats</option>
+  </select>
+
+  <button onclick="makeRoyalRoom()" style="padding:12px;background:gold;border:0;border-radius:10px;margin:8px;">Create Room</button>
+  <button onclick="document.getElementById('createRoomBox').style.display='none'">Close</button>
+  <div id="roomResult"></div>
+</div>
+
+<script>
+function makeRoyalRoom(){
+  const name=document.getElementById('roomName').value.trim();
+  const type=document.getElementById('roomType').value;
+  const password=document.getElementById('roomPassword').value;
+  const seats=document.getElementById('micSeats').value;
+
+  if(!name){alert('Room ka naam likho');return;}
+  if(type==='Private' && !password){alert('Private room ka password likho');return;}
+
+  const number=Math.floor(100000+Math.random()*900000);
+  document.getElementById('roomResult').innerHTML=
+    '<h3>👑 Room Created!</h3><p>Name: '+name+
+    '</p><p>Room Number: '+number+
+    '</p><p>Type: '+type+
+    '</p><p>Mic Seats: '+seats+'</p>';
+}
+</script>
+
 <header>
  <div class="logo">👑 YALLA ROYAL</div>
  <div class="balance">💎 <span id="diamonds">1000</span></div>
