@@ -1,211 +1,145 @@
 
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YALLA ROYAL</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#170e2b;color:white;font-family:Arial;padding-bottom:70px}
-header{background:linear-gradient(100deg,#481477,#a42c9c,#ed8844);padding:13px;display:flex;justify-content:space-between;position:sticky;top:0}
-.logo{font-size:23px;font-weight:bold;color:#ffe58c}
-.coins{border:1px solid gold;border-radius:20px;padding:8px}
+body{margin:0;background:#100923;color:white;font-family:Arial,sans-serif}
+header{padding:18px;background:#24113f;text-align:center;border-bottom:2px solid gold}
+header h1{color:gold;margin:0}
+header p{margin:5px;color:#d7c3ee;font-size:12px}
+.balance{color:#ffd66b;margin-top:8px}
+main{max-width:550px;margin:auto;padding:15px 15px 90px}
 .page{display:none}.page.active{display:block}
-.banner{text-align:center;padding:20px;background:linear-gradient(120deg,#50199a,#c02b9c,#e98546);border-radius:0 0 25px 25px}
-.banner h1{color:#ffe58c}
-.heading{padding:15px;color:#ffe58c;font-weight:bold}
-.game{height:105px;margin:10px 12px;border-radius:18px;display:flex;align-items:center;padding:12px;border:1px solid #d6a3ec}
-.classic{background:linear-gradient(100deg,#9638d0,#48217e)}
-.quick{background:linear-gradient(100deg,#e04492,#762783)}
-.arrow{background:linear-gradient(100deg,#e88b35,#96375d)}
-.private{background:linear-gradient(100deg,#2787b3,#3d318b)}
-.emoji{font-size:50px;width:78px;text-align:center}
-.gametext{flex:1}.gametext h3{margin:4px}.gametext p{font-size:11px}
-button{border:0;border-radius:20px;padding:10px 14px;font-weight:bold}
-.play,.action{background:linear-gradient(#fff0a4,#f4a83f);color:#4c1a56}
-.room,.panel{margin:12px;padding:14px;background:#382052;border:1px solid #9667b9;border-radius:15px}
-.roomtop{display:flex;justify-content:space-between}
-.roomid{color:#ffe58c}
-.seats{display:flex;justify-content:space-around;margin:15px 0}
-.seat{background:#211337;border:2px solid #c18adf;border-radius:50%;padding:10px}
-.join,.action{width:100%}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:10px}
-.card{background:linear-gradient(145deg,#543078,#271742);border:1px solid #a77bd0;border-radius:15px;padding:13px;text-align:center}
-.art{font-size:38px}.card b{display:block;color:#ffe18a;margin:7px}
-input{width:100%;padding:12px;margin:7px 0;background:#201338;color:white;border:1px solid #9c73c5;border-radius:10px}
-nav{position:fixed;bottom:0;left:0;right:0;height:65px;background:#211438;display:flex;justify-content:space-around;border-top:1px solid #9c6cbd}
-nav button{flex:1;background:none;color:#d9c6ef;font-size:10px}
-nav span{display:block;font-size:21px}
-nav .selected{color:#ffe27e;background:#45266a}
+.banner{padding:20px;border-radius:18px;background:linear-gradient(120deg,#7136a0,#251344);margin-bottom:16px;border:1px solid #b88bdf}
+.banner h2{color:#ffdc78;margin:0 0 7px}
+.game{height:115px;border-radius:18px;margin:12px 0;padding:15px;display:flex;align-items:center;justify-content:space-between;border:1px solid #ffffff55}
+.game h2{margin:0 0 7px}.game p{font-size:12px;margin:0 0 12px}
+.classic{background:linear-gradient(120deg,#087b63,#36b77b)}
+.quick{background:linear-gradient(120deg,#145a9c,#26b8d5)}
+.arrow{background:linear-gradient(120deg,#75318f,#d54f9b)}
+.ink{background:linear-gradient(120deg,#9b4b20,#e5a044)}
+.art{font-size:55px}
+button{border:0;border-radius:20px;padding:9px 17px;background:#ffd36b;color:#321548;font-weight:bold}
+.row{display:flex;align-items:center;justify-content:space-between;padding:14px;margin:10px 0;background:#291744;border:1px solid #63447f;border-radius:14px}
+.row small{display:block;color:#c9b9dc;margin-top:5px}
+.gifts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gift{text-align:center;background:#291744;padding:18px 8px;border-radius:15px;border:1px solid #654984}
+.gift span{font-size:38px}.gift b{display:block;margin:7px}
+input{width:100%;padding:12px;border-radius:10px;background:#160d2c;border:1px solid #765394;color:white;margin:8px 0}
+.profile{text-align:center;background:#291744;border-radius:18px;padding:25px}
+.avatar{font-size:55px}
+.notice{background:#382749;border:1px solid #8d7048;padding:12px;border-radius:12px;color:#f5dfa8;font-size:12px;line-height:1.5;margin-top:15px}
+nav{position:fixed;bottom:0;left:0;width:100%;display:flex;justify-content:space-around;background:#1c1032;border-top:1px solid #765394;padding:10px 2px}
+nav button{background:none;color:#d4c5e7;padding:5px;font-size:11px}
+nav button.active{color:gold}
+nav span{display:block;font-size:21px;margin-bottom:3px}
 </style>
 </head>
 <body>
 <header>
-<div><div class="logo">👑 YALLA ROYAL</div><small>ROYAL GAMING WORLD</small></div>
-<div class="coins" onclick="openPage('wallet')">💎 <span id="balance">10000</span></div>
+<h1>👑 YALLA ROYAL</h1>
+<p>PLAY • CHAT • ENJOY</p>
+<div class="balance">💎 <span id="diamonds">1000</span> DIAMONDS</div>
 </header>
 
+<main>
 <section id="games" class="page active">
-<div class="banner"><div style="font-size:45px">👑🎲</div><h1>ROYAL GAMES</h1>Choose Your Game</div>
-<div class="heading">🎮 SELECT GAME</div>
-<div class="game classic"><div class="emoji">🎲</div><div class="gametext"><h3>CLASSIC</h3><p>Classic Ludo Battle</p></div><button class="play" onclick="playGame('CLASSIC')">PLAY</button></div>
-<div class="game quick"><div class="emoji">⚡🎲</div><div class="gametext"><h3>QUICK</h3><p>Fast Ludo Match</p></div><button class="play" onclick="playGame('QUICK')">PLAY</button></div>
-<div class="game arrow"><div class="emoji">🏹</div><div class="gametext"><h3>ARROW</h3><p>Arrow Ludo Challenge</p></div><button class="play" onclick="playGame('ARROW')">PLAY</button></div>
-<div class="game private"><div class="emoji">🎯</div><div class="gametext"><h3>PRIVATE INK BOX</h3><p>Private Game Room</p></div><button class="play" onclick="privateGame()">PLAY</button></div>
+<div class="banner"><h2>WELCOME ROYAL PLAYER!</h2>Choose your favourite game and enjoy.</div>
+<h3>🎮 GAMES</h3>
+<div class="game classic"><div><h2>CLASSIC LUDO</h2><p>Traditional Ludo game</p><button onclick="demo('Classic Ludo')">PLAY NOW</button></div><div class="art">🎲</div></div>
+<div class="game quick"><div><h2>QUICK LUDO</h2><p>Fast game mode</p><button onclick="demo('Quick Ludo')">PLAY NOW</button></div><div class="art">⚡</div></div>
+<div class="game arrow"><div><h2>ARROW</h2><p>Challenge your friends</p><button onclick="demo('Arrow')">PLAY NOW</button></div><div class="art">🏹</div></div>
+<div class="game ink"><div><h2>PRIVATE INK BOX</h2><p>Private game mode</p><button onclick="demo('Private Ink Box')">PLAY NOW</button></div><div class="art">🎯</div></div>
 </section>
 
 <section id="rooms" class="page">
-<div class="banner"><div style="font-size:42px">🎤</div><h1>VOICE ROOMS</h1>Meet Friends & Chat</div>
-<div id="roomlist"></div>
-<div class="panel"><h3>CREATE YOUR ROOM</h3><input id="roomname" placeholder="Room name"><input id="roompass" placeholder="Password optional"><button class="action" onclick="createRoom()">CREATE ROOM</button></div>
+<div class="banner"><h2>🎤 ROYAL VOICE ROOMS</h2>Meet friends and enjoy together.</div>
+<h3>POPULAR ROOMS</h3>
+<input id="roomNo" placeholder="Enter room number">
+<button onclick="joinRoom()">JOIN ROOM</button>
+<div class="row">🎙️ <div>Royal Friends<small>Room #1001 • 8/15 seats</small></div><button onclick="room('1001')">JOIN</button></div>
+<div class="row">🎵 <div>Music & Chat<small>Room #1002 • 5/15 seats</small></div><button onclick="room('1002')">JOIN</button></div>
+<div class="row">👑 <div>VIP Lounge<small>Room #1003 • 11/15 seats</small></div><button onclick="room('1003')">JOIN</button></div>
+<div class="row">💬 <div>New Friends<small>Room #1004 • 3/15 seats</small></div><button onclick="room('1004')">JOIN</button></div>
+<div class="notice">Voice rooms abhi design demo hain. Live microphone aur voice chat ke liye voice server connect karna zaroori hai.</div>
 </section>
 
 <section id="gifts" class="page">
-<div class="banner"><div style="font-size:42px">🎁</div><h1>ROYAL GIFTS</h1></div>
-<div class="grid" id="giftgrid"></div>
+<div class="banner"><h2>🎁 ROYAL GIFT STORE</h2>Send beautiful gifts to friends.</div>
+<div class="gifts">
+<div class="gift"><span>🌹</span><b>Rose • 💎10</b><button onclick="gift(10)">SEND</button></div>
+<div class="gift"><span>💐</span><b>Bouquet • 💎50</b><button onclick="gift(50)">SEND</button></div>
+<div class="gift"><span>❤️</span><b>Heart • 💎100</b><button onclick="gift(100)">SEND</button></div>
+<div class="gift"><span>🧸</span><b>Teddy • 💎250</b><button onclick="gift(250)">SEND</button></div>
+<div class="gift"><span>💍</span><b>Ring • 💎500</b><button onclick="gift(500)">SEND</button></div>
+<div class="gift"><span>🏰</span><b>Castle • 💎900</b><button onclick="gift(900)">SEND</button></div>
+</div>
+<div class="notice">Gifts aur diamonds abhi demo hain. Real transfer aur payment ke liye secure backend chahiye.</div>
 </section>
 
 <section id="vip" class="page">
-<div class="banner"><div style="font-size:42px">👑</div><h1>ROYAL VIP</h1></div>
-<div class="grid" id="vipgrid"></div>
+<div class="banner"><h2>👑 ROYAL VIP</h2>Five royal crown levels.</div>
+<div class="row">🥉 <div><b>ROYAL CROWN 1</b><small>Bronze Royal Member</small></div></div>
+<div class="row">🥈 <div><b>ROYAL CROWN 2</b><small>Silver Royal Member</small></div></div>
+<div class="row">🥇 <div><b>ROYAL CROWN 3</b><small>Gold Royal Member</small></div></div>
+<div class="row">💎 <div><b>ROYAL CROWN 4</b><small>Diamond Royal Member</small></div></div>
+<div class="row">👑 <div><b>ROYAL CROWN 5</b><small>King Royal Member</small></div></div>
 </section>
 
 <section id="profile" class="page">
-<div class="banner"><div style="font-size:42px">👤</div><h1>MY PROFILE</h1></div>
-<div class="panel"><h3>ROYAL PLAYER</h3><p>Player ID: 100000001</p><p>Level: 1</p><p>Diamonds: 💎 <span class="bal">10000</span></p></div>
-<div class="grid">
-<div class="card" onclick="openPage('wallet')"><div class="art">💎</div><b>WALLET</b></div>
-<div class="card" onclick="openPage('specialid')"><div class="art">🆔</div><b>SPECIAL ID</b></div>
-<div class="card" onclick="openPage('owner')"><div class="art">👑</div><b>OWNER PANEL</b></div>
-<div class="card" onclick="alert('Settings coming soon')"><div class="art">⚙️</div><b>SETTINGS</b></div>
+<div class="profile">
+<div class="avatar">👤</div>
+<h2>Guest Player</h2>
+<p>Player ID: Coming Soon</p>
+<p>Level: 1</p>
+<p>Diamonds: <span id="profileDiamonds">1000</span></p>
+<p>Crown: None</p>
 </div>
+<h3>💎 SPECIAL PLAYER ID</h3>
+<div class="row">2-Digit Special ID <small>Unique number</small></div>
+<div class="row">4-Digit Special ID <small>Unique number</small></div>
+<input id="specialID" placeholder="Enter special ID">
+<button onclick="demo('Special ID request')">REQUEST ID</button>
+<div class="notice">Special IDs owner ke control mein honge. Ye form abhi demo hai; real owner verification server par banegi.</div>
 </section>
-
-<section id="wallet" class="page">
-<div class="banner"><h1>💎 ROYAL WALLET</h1></div>
-<div class="panel"><h2>Diamonds: 💎 <span class="bal">10000</span></h2><button class="action" onclick="addDiamonds()">TEST ADD 1000 DIAMONDS</button></div>
-</section>
-
-<section id="specialid" class="page">
-<div class="banner"><h1>🆔 SPECIAL ID</h1></div>
-<div class="panel"><h3>2 DIGIT ID — 50,000 💎</h3><input id="id2" maxlength="2" placeholder="Enter 2 digits"><button class="action" onclick="buyID('id2',2,50000)">BUY ID</button></div>
-<div class="panel"><h3>4 DIGIT ID — 10,000 💎</h3><input id="id4" maxlength="4" placeholder="Enter 4 digits"><button class="action" onclick="buyID('id4',4,10000)">BUY ID</button></div>
-<p id="idresult" style="padding:12px"></p>
-</section>
-
-<section id="owner" class="page">
-<div class="banner"><h1>👑 OWNER PANEL</h1></div>
-<div class="panel"><h3>ASSIGN SPECIAL ID</h3><input id="ownerid" placeholder="2 or 4 digit number"><input id="playerid" placeholder="Player ID"><button class="action" onclick="assignID()">ASSIGN ID</button><p id="ownerresult"></p></div>
-</section>
-
-<section id="gameplay" class="page">
-<div class="banner"><h1 id="gamename">ROYAL GAME</h1></div>
-<div class="panel"><h2>🎲 GAME DEMO</h2><p>Online game connection will be added in the next stage.</p><button class="action" onclick="openPage('games')">BACK TO GAMES</button></div>
-</section>
+</main>
 
 <nav>
-<button class="selected" onclick="openPage('games',this)"><span>🎮</span>GAMES</button>
-<button onclick="openPage('rooms',this)"><span>🎤</span>ROOMS</button>
-<button onclick="openPage('gifts',this)"><span>🎁</span>GIFTS</button>
-<button onclick="openPage('vip',this)"><span>👑</span>VIP</button>
-<button onclick="openPage('profile',this)"><span>👤</span>PROFILE</button>
+<button class="active" onclick="show('games',this)"><span>🎮</span>GAMES</button>
+<button onclick="show('rooms',this)"><span>🎤</span>ROOMS</button>
+<button onclick="show('gifts',this)"><span>🎁</span>GIFTS</button>
+<button onclick="show('vip',this)"><span>👑</span>VIP</button>
+<button onclick="show('profile',this)"><span>👤</span>PROFILE</button>
 </nav>
 
 <script>
-let diamonds=10000;
-let usedIDs=[];
-let rooms=[
-{name:"ROYAL FRIENDS",id:"78621"},
-{name:"VIP LOUNGE",id:"45678"},
-{name:"AK AGENCY",id:"12345"}
-];
-const gifts=[
-["🌹","RED ROSE",10],["💐","FLOWER BOUQUET",50],
-["❤️","LOVE HEART",100],["💍","DIAMOND RING",500],
-["🎂","BIRTHDAY CAKE",800],["🧸","TEDDY BEAR",1000],
-["💎","BIG DIAMOND",2000],["🚗","LUXURY CAR",5000],
-["🏰","ROYAL CASTLE",10000],["🦁","GOLDEN LION",20000],
-["🐉","ROYAL DRAGON",50000],["✈️","PRIVATE JET",100000]
-];
-const vips=[
-["👑","CROWN 1"],["👑","CROWN 2"],["👑","CROWN 3"],
-["👑","CROWN 4"],["👑","CROWN 5"]
-];
-function openPage(id,btn){
+let diamonds=1000;
+function show(id,btn){
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('selected'));
-if(btn)btn.classList.add('selected');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
 window.scrollTo(0,0);
 }
-function updateBalance(){
-document.getElementById('balance').innerText=diamonds;
-document.querySelectorAll('.bal').forEach(x=>x.innerText=diamonds);
+function demo(name){alert(name+' selected! Real online feature needs backend connection.');}
+function room(n){alert('Room '+n+' selected. Live voice server is not connected yet.');}
+function joinRoom(){
+let n=document.getElementById('roomNo').value.trim();
+if(!n){alert('Room number enter karo');return;}
+room(n);
 }
-function notify(t){alert(t)}
-function playGame(name){
-document.getElementById('gamename').innerText=name;
-openPage('gameplay');
+function gift(cost){
+if(diamonds<cost){alert('Diamonds kam hain');return;}
+diamonds-=cost;
+document.getElementById('diamonds').textContent=diamonds;
+document.getElementById('profileDiamonds').textContent=diamonds;
+alert('Demo gift selected. Real gift send nahi hua.');
 }
-function privateGame(){
-let code=prompt("Enter private room code");
-if(code)alert("Private room demo: "+code);
-}
-function addDiamonds(){
-diamonds+=1000;updateBalance();alert("Demo: 1000 diamonds added");
-}
-function sendGift(i){
-let g=gifts[i];
-if(diamonds<g[2]){alert("Not enough diamonds");return}
-diamonds-=g[2];updateBalance();
-alert(g[1]+" gift demo sent!");
-}
-function buyVIP(i){
-alert(vips[i][1]+" purchase will be connected later.");
-}
-function drawGifts(){
-document.getElementById('giftgrid').innerHTML=gifts.map((g,i)=>
-`<div class="card"><div class="art">${g[0]}</div><b>${g[1]}</b><p>💎 ${g[2]}</p><button class="play" onclick="sendGift(${i})">SEND GIFT</button></div>`).join('');
-}
-function drawVIP(){
-document.getElementById('vipgrid').innerHTML=vips.map((v,i)=>
-`<div class="card"><div class="art">${v[0]}</div><b>${v[1]}</b><button class="play" onclick="buyVIP(${i})">UNLOCK</button></div>`).join('');
-}
-function drawRooms(){
-document.getElementById('roomlist').innerHTML=rooms.map(r=>
-`<div class="room"><div class="roomtop"><b>🎤 ${r.name}</b><span class="roomid">ID: ${r.id}</span></div><div class="seats">${[1,2,3,4,5].map(x=>`<div class="seat">🎧</div>`).join('')}</div><button class="join" onclick="joinRoom('${r.id}')">JOIN ROOM</button></div>`).join('');
-}
-function joinRoom(id){
-let pass=prompt("Enter room password if required (leave blank if none)");
-if(pass!==null)alert("Room demo. Voice chat server is not connected yet.");
-}
-function createRoom(){
-let n=document.getElementById('roomname').value.trim();
-if(!n){alert("Enter room name");return}
-let id=String(Math.floor(10000+Math.random()*90000));
-rooms.unshift({name:n,id:id});
-drawRooms();alert("Demo room created. Room ID: "+id);
-document.getElementById('roomname').value='';
-}
-function buyID(input,digits,price){
-let n=document.getElementById(input).value.trim();
-if(!new RegExp("^\\d{"+digits+"}$").test(n)){alert("Enter exactly "+digits+" digits");return}
-if(usedIDs.includes(n)){alert("This ID is already taken");return}
-if(diamonds<price){alert("Not enough diamonds");return}
-diamonds-=price;usedIDs.push(n);updateBalance();
-document.getElementById('idresult').innerText="Your demo Special ID: "+n;
-alert("Demo ID purchased: "+n);
-}
-function assignID(){
-let n=document.getElementById('ownerid').value.trim();
-let player=document.getElementById('playerid').value.trim();
-if(!/^(\\d{2}|\\d{4})$/.test(n)||!player){alert("Enter valid ID and Player ID");return}
-if(usedIDs.includes(n)){alert("This ID is already taken");return}
-usedIDs.push(n);
-document.getElementById('ownerresult').innerText="Demo ID "+n+" assigned to player "+player;
-}
-drawGifts();drawVIP();drawRooms();updateBalance();
 </script>
 </body>
 </html>
