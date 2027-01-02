@@ -3,46 +3,53 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YALLA ROYAL</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#160b2c;color:white;font-family:Arial,sans-serif}
-header{background:linear-gradient(120deg,#4c1685,#a13bd0);padding:18px;text-align:center}
-header h1{margin:0;color:#ffd86b;font-size:27px}
-header p{margin:7px 0 0}
-nav{display:flex;background:#291044;position:sticky;top:0;z-index:5}
-nav button{flex:1;padding:15px 5px;background:none;color:white;border:0;font-weight:bold}
+body{margin:0;background:#160b2c;color:white;font-family:Arial}
+header{text-align:center;padding:18px;background:linear-gradient(120deg,#50148b,#b43acb)}
+header h1{color:#ffdc75;margin:4px}
+header p{margin:6px}
+nav{display:flex;overflow:auto;background:#291044;position:sticky;top:0;z-index:5}
+nav button{flex:1;min-width:75px;padding:13px 5px;background:none;border:0;color:white;font-weight:bold}
 nav button.active{background:#7130a4;color:#ffdf77}
-.page{display:none;padding:15px;max-width:650px;margin:auto}
+.page{display:none;padding:14px;max-width:650px;margin:auto}
 .page.active{display:block}
-h2{color:#ffd86b}
-.banner{background:linear-gradient(120deg,#54218c,#a33bc0);padding:20px;border-radius:16px;text-align:center;margin:12px 0}
-.card{background:#2b1745;border:1px solid #69408d;border-radius:14px;padding:15px;margin:12px 0}
-.game{display:flex;align-items:center;gap:15px}
-.game .emoji{font-size:36px}
-.game button,.mainbtn{background:#e8b947;color:#28133c;border:0;border-radius:9px;padding:11px 17px;font-weight:bold}
+h2{color:#ffdc75}
+.card,.room{background:#2b1745;border:1px solid #70438e;border-radius:14px;padding:15px;margin:12px 0}
+.banner{background:linear-gradient(120deg,#54218c,#a33bc0);padding:18px;border-radius:15px;text-align:center}
+.game{display:flex;align-items:center;gap:12px}
+.emoji{font-size:34px}
 .game button{margin-left:auto}
-input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #9872b8;border-radius:8px;background:#190d2c;color:white}
+button{cursor:pointer}
+.btn{background:#e8b947;color:#28133c;border:0;border-radius:9px;padding:11px 15px;font-weight:bold;margin:4px}
+input,select{width:100%;padding:12px;margin:7px 0;border:1px solid #9872b8;border-radius:8px;background:#190d2c;color:white}
 label{display:block;margin-top:10px;color:#f4d6ff}
-.room{background:#30204b;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #69408d}
-.room button{float:right}
-.tag{color:#ffdc76;font-size:12px}
 .small{color:#c9b9d9;font-size:13px}
-#notice{background:#44245e;padding:12px;border-radius:10px;margin:12px 0;display:none}
+.tag{color:#ffdc76;font-size:12px}
+#notice{display:none;background:#44245e;padding:12px;border-radius:10px;margin:12px}
+.seats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.seat{background:#493064;border-radius:10px;padding:12px}
+footer{text-align:center;color:#bda9ce;padding:20px}
 </style>
 </head>
 <body>
 
 <header>
 <h1>👑 YALLA ROYAL</h1>
-<p>🎮 Play • 🎤 Chat • 👑 Enjoy</p>
-<p>💎 <span id="diamonds">1000</span> Diamonds</p>
+<p>🎮 Play • 🎤 Voice • 👑 Royal Family</p>
+<p>💎 <span id="diamonds">Loading</span> Diamonds</p>
 </header>
 
 <nav>
-<button class="active" onclick="showPage('games',this)">🎮 Games</button>
-<button onclick="showPage('rooms',this)">🎤 Rooms</button>
+<button class="active" onclick="page('games',this)">🎲 Games</button>
+<button onclick="page('rooms',this)">🎤 Rooms</button>
+<button onclick="page('friends',this)">👥 Friends</button>
+<button onclick="page('wallet',this)">💎 Wallet</button>
+<button onclick="page('profile',this)">👤 Profile</button>
+<button onclick="page('owner',this)">👑 Owner</button>
 </nav>
 
 <div id="notice"></div>
@@ -50,213 +57,171 @@ label{display:block;margin-top:10px;color:#f4d6ff}
 <section id="games" class="page active">
 <div class="banner">
 <h2>Welcome to YALLA ROYAL 👑</h2>
-<p>Choose your favourite game and enjoy!</p>
+<p>Your Royal Gaming World</p>
 </div>
-
-<h2>🎮 Games</h2>
-
-<div class="card game">
-<div class="emoji">🎲</div>
-<div><b>Classic Ludo</b><p class="small">Play classic Ludo</p></div>
-<button onclick="playGame('Classic Ludo')">Play</button>
-</div>
-
-<div class="card game">
-<div class="emoji">⚡</div>
-<div><b>Quick Ludo</b><p class="small">Fast Ludo game</p></div>
-<button onclick="playGame('Quick Ludo')">Play</button>
-</div>
-
-<div class="card game">
-<div class="emoji">🏹</div>
-<div><b>Arrow</b><p class="small">Enjoy Arrow game</p></div>
-<button onclick="playGame('Arrow')">Play</button>
-</div>
-
-<div class="card game">
-<div class="emoji">🖋️</div>
-<div><b>Private Ink Box</b><p class="small">Private game mode</p></div>
-<button onclick="playGame('Private Ink Box')">Play</button>
-</div>
+<h2>🎲 Ludo Games</h2>
+<div class="card game"><span class="emoji">🎲</span><div><b>Classic Ludo</b><p class="small">Classic multiplayer Ludo</p></div><button class="btn" onclick="demo('Classic Ludo')">Play</button></div>
+<div class="card game"><span class="emoji">⚡</span><div><b>Quick Ludo</b><p class="small">Fast Ludo match</p></div><button class="btn" onclick="demo('Quick Ludo')">Play</button></div>
+<div class="card game"><span class="emoji">🏹</span><div><b>Arrow</b><p class="small">Arrow game</p></div><button class="btn" onclick="demo('Arrow')">Play</button></div>
+<div class="card game"><span class="emoji">🖋️</span><div><b>Private Ink Box</b><p class="small">Private game room</p></div><button class="btn" onclick="demo('Private Ink Box')">Play</button></div>
 </section>
 
 <section id="rooms" class="page">
-<div class="banner">
-<h2>🎤 Royal Voice Rooms</h2>
-<p>Meet friends and enjoy together!</p>
-</div>
-
-<button class="mainbtn" onclick="openCreate()">＋ Create Room</button>
-<button class="mainbtn" onclick="joinByNumber()">Join by Number</button>
-
+<div class="banner"><h2>🎤 Royal Voice Rooms</h2><p>Meet your friends</p></div>
+<button class="btn" onclick="document.getElementById('createBox').style.display='block'">＋ Create Room</button>
+<button class="btn" onclick="joinNumber()">Join by Number</button>
 <div id="createBox" class="card" style="display:none">
-<h2>👑 Create Your Room</h2>
-
-<label>Room Name</label>
-<input id="roomName" placeholder="Enter room name">
-
+<h2>Create Room</h2>
+<label>Room Name</label><input id="roomName" placeholder="Room name">
 <label>Room Type</label>
 <select id="roomType" onchange="passwordField()">
-<option value="Public">Public Room</option>
-<option value="Private">Private Room</option>
+<option>Public</option><option>Private</option>
 </select>
-
 <div id="passwordArea" style="display:none">
-<label>Room Password</label>
-<input id="roomPassword" placeholder="Enter password">
+<label>Password</label><input id="roomPassword" type="password">
 </div>
-
 <label>Mic Seats</label>
-<select id="micSeats">
-<option value="10">10 Mic Seats</option>
-<option value="15">15 Mic Seats</option>
-</select>
-
-<button class="mainbtn" onclick="makeRoom()">Create Room 👑</button>
-<button class="mainbtn" onclick="closeCreate()">Cancel</button>
+<select id="micSeats"><option>10</option><option>15</option></select>
+<button class="btn" onclick="makeRoom()">Create</button>
+<button class="btn" onclick="document.getElementById('createBox').style.display='none'">Cancel</button>
 </div>
-
 <h2>🔥 Hot Rooms</h2>
-<div id="roomList">
-<p class="small">Abhi koi room nahi hai. Apna room create karein!</p>
+<div id="roomList"><p class="small">No rooms yet.</p></div>
+<div class="small">Mic room layout demo hai. Live voice calling abhi connected nahi.</div>
+</section>
+
+<section id="friends" class="page">
+<h2>👥 Royal Friends</h2>
+<div class="card"><p>Friends list</p><p class="small">Online friends aur private chat ka feature yahan add hoga.</p></div>
+<div class="card"><h3>💬 Chat</h3><input placeholder="Player ID"><button class="btn" onclick="demo('Chat')">Open Chat</button></div>
+</section>
+
+<section id="wallet" class="page">
+<h2>💎 Royal Wallet</h2>
+<div class="card"><h3>💎 Diamonds: <span id="walletDiamonds">Loading</span></h3><h3>🪙 Coins</h3><p class="small">Wallet balance Supabase profile se read karne ki koshish hogi.</p></div>
+<div class="card"><h3>🎁 Send Gift</h3><input id="giftPlayer" placeholder="Receiver Player ID"><input id="giftAmount" type="number" placeholder="Diamond amount"><button class="btn" onclick="demo('Gift transfer')">Send Gift</button><p class="small">Transfer abhi demo hai; database mein diamonds transfer nahi honge.</p></div>
+</section>
+
+<section id="profile" class="page">
+<h2>👤 Player Profile</h2>
+<div class="card">
+<h3 id="playerName">YALLA ROYAL Player</h3>
+<p>Player ID: <span id="playerId">Not loaded</span></p>
+<p>Country Flag: <select id="flag"><option>🇦🇪 UAE</option><option>🇵🇰 Pakistan</option><option>🇮🇳 India</option><option>🇸🇦 Saudi Arabia</option><option>🇧🇩 Bangladesh</option><option>🇶🇦 Qatar</option><option>🇰🇼 Kuwait</option><option>🇴🇲 Oman</option><option>🇺🇸 USA</option><option>🇬🇧 UK</option></select></p>
+<p>VIP Level: <span id="vipLevel">—</span></p>
+<p>Crown Level: <span id="crownLevel">—</span></p>
+<p class="tag" id="ownerTag"></p>
+</div>
+<div class="card"><h3>⚙️ Settings</h3><button class="btn" onclick="demo('Settings')">Settings</button><button class="btn" onclick="demo('Notifications')">Notifications</button></div>
+</section>
+
+<section id="owner" class="page">
+<div class="banner"><h2>👑 Royal Owner Panel</h2><p>Owner ID: 123</p><p>Royal Crown Level 5</p></div>
+<div class="card">
+<h3>👑 Owner Authority</h3>
+<p>Owner profile verification: <span id="ownerVerified">Checking...</span></p>
+<p>Owner Crown: Level 5</p>
+<p>Owner unlimited diamonds / free purchases: database permission aur secure server logic se activate honge; sirf screen par dikhana kaafi nahi.</p>
+</div>
+<div class="card">
+<h3>🏢 Agency Management</h3>
+<input id="agencyPlayer" placeholder="Agency member Player ID">
+<input id="agencyName" placeholder="Agency name">
+<button class="btn" onclick="demo('Agency assignment')">Assign Agency</button>
+<p class="small">Agency assignment sirf secure Owner permission se hoga.</p>
 </div>
 </section>
 
+<footer>👑 YALLA ROYAL • Royal Gaming World</footer>
+
 <script>
-let rooms=[];
-let nextRoom=100001;
+const royalDB = window.supabase.createClient(
+ "https://sxuxlvmjgddzdtxvmccp.supabase.co",
+ "sb_publishable_JjVYagHL_HB8vMVlmz10RQ_nrdxYpyl"
+);
 
-function showPage(id,btn){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
+function page(id,btn){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');
 }
-
-function message(msg){
-let n=document.getElementById('notice');
-n.innerText=msg;
-n.style.display='block';
-window.scrollTo({top:0,behavior:'smooth'});
-setTimeout(()=>n.style.display='none',3500);
+function notice(t){
+ const n=document.getElementById('notice');
+ n.textContent=t;n.style.display='block';
+ window.scrollTo({top:0,behavior:'smooth'});
+ setTimeout(()=>n.style.display='none',3500);
 }
+function demo(t){notice(t+' abhi demo mode mein hai.');}
 
-function playGame(name){
-message(name+' selected! Game connection abhi demo mode mein hai.');
+async function loadOwnerProfile(){
+ try{
+  const {data,error}=await royalDB.from('profiles').select('*').eq('id','123').maybeSingle();
+  if(error) throw error;
+  if(!data){document.getElementById('ownerVerified').textContent='Profile read nahi ho saka';return;}
+  document.getElementById('playerId').textContent=data.player_id ?? data.id ?? '123';
+  document.getElementById('playerName').textContent=data.display_name ?? 'YALLA ROYAL Owner';
+  document.getElementById('diamonds').textContent=data.diamonds ?? data.diamond_balance ?? '—';
+  document.getElementById('walletDiamonds').textContent=data.diamonds ?? data.diamond_balance ?? '—';
+  document.getElementById('vipLevel').textContent=data.vip_level ?? '—';
+  document.getElementById('crownLevel').textContent=data.crown_level ?? '—';
+  document.getElementById('ownerVerified').textContent=data.owner_verified ? 'Verified' : 'Not verified';
+  document.getElementById('ownerTag').textContent=data.owner_tag ? '👑 VERIFIED OWNER' : '';
+ }catch(e){
+  document.getElementById('ownerVerified').textContent='Supabase access/policy check required';
+  document.getElementById('diamonds').textContent='—';
+  document.getElementById('walletDiamonds').textContent='—';
+ }
 }
+loadOwnerProfile();
 
-function openCreate(){
-document.getElementById('createBox').style.display='block';
-document.getElementById('roomName').focus();
-}
-
-function closeCreate(){
-document.getElementById('createBox').style.display='none';
-}
-
+let rooms=[],nextRoom=100001;
 function passwordField(){
-let type=document.getElementById('roomType').value;
-document.getElementById('passwordArea').style.display=
-type==='Private'?'block':'none';
+ document.getElementById('passwordArea').style.display=
+ document.getElementById('roomType').value==='Private'?'block':'none';
 }
-
 function makeRoom(){
-let name=document.getElementById('roomName').value.trim();
-let type=document.getElementById('roomType').value;
-let password=document.getElementById('roomPassword').value;
-let seats=document.getElementById('micSeats').value;
-
-if(!name){
-alert('Please room name likhein!');
-return;
+ const name=document.getElementById('roomName').value.trim();
+ const type=document.getElementById('roomType').value;
+ const password=document.getElementById('roomPassword').value;
+ const seats=document.getElementById('micSeats').value;
+ if(!name)return alert('Room name likhein.');
+ if(type==='Private'&&!password)return alert('Password likhein.');
+ rooms.push({number:nextRoom++,name,type,password,seats});
+ renderRooms();
+ document.getElementById('createBox').style.display='none';
+ document.getElementById('roomName').value='';
+ document.getElementById('roomPassword').value='';
+ notice('Room demo mein create ho gaya.');
 }
-if(type==='Private' && !password){
-alert('Private room ka password likhein!');
-return;
-}
-
-let room={
-number:nextRoom++,
-name:name,
-type:type,
-password:password,
-seats:seats
-};
-
-rooms.push(room);
-renderRooms();
-closeCreate();
-document.getElementById('roomName').value='';
-document.getElementById('roomPassword').value='';
-document.getElementById('roomType').value='Public';
-passwordField();
-
-message('👑 Aapka room create ho gaya! Room No: '+room.number);
-}
-
 function renderRooms(){
-let list=document.getElementById('roomList');
-list.innerHTML='';
-
-if(rooms.length===0){
-list.innerHTML='<p class="small">Abhi koi room nahi hai.</p>';
-return;
+ const list=document.getElementById('roomList');list.innerHTML='';
+ rooms.forEach(r=>{
+  const d=document.createElement('div');d.className='room';
+  const title=document.createElement('b');title.textContent='🎤 '+r.name;
+  const info=document.createElement('p');info.className='small';
+  info.textContent='Room: '+r.number+' | '+r.type+' | '+r.seats+' mic seats';
+  const seats=document.createElement('div');seats.className='seats';
+  for(let i=1;i<=Number(r.seats);i++){
+   const s=document.createElement('span');s.className='seat';s.textContent='🎙️ '+i;seats.appendChild(s);
+  }
+  const join=document.createElement('button');join.className='btn';join.textContent='Join';
+  join.onclick=()=>joinRoom(r.number);
+  d.append(title,info,seats,join);list.appendChild(d);
+ });
+ if(!rooms.length)list.innerHTML='<p class="small">No rooms yet.</p>';
 }
-
-rooms.forEach(room=>{
-let div=document.createElement('div');
-div.className='room';
-
-let title=document.createElement('b');
-title.textContent='🎤 '+room.name;
-
-let details=document.createElement('p');
-details.className='small';
-details.textContent='Room No: '+room.number+' | '+room.type+' | '+room.seats+' Mic Seats';
-
-let join=document.createElement('button');
-join.className='mainbtn';
-join.textContent='Join';
-
-join.onclick=function(){
-joinRoom(room.number);
-};
-
-div.appendChild(title);
-div.appendChild(details);
-div.appendChild(join);
-list.appendChild(div);
-});
+function joinRoom(num){
+ const r=rooms.find(x=>x.number===Number(num));
+ if(!r)return alert('Room nahi mila.');
+ if(r.type==='Private'&&prompt('Room password?')!==r.password)return alert('Wrong password.');
+ notice('Room join demo successful. Live mic abhi connected nahi.');
 }
-
-function joinRoom(number){
-let room=rooms.find(r=>r.number===Number(number));
-if(!room){
-alert('Room nahi mila!');
-return;
+function joinNumber(){
+ const n=prompt('Room number enter karein:');
+ if(n)joinRoom(n.trim());
 }
-
-if(room.type==='Private'){
-let entered=prompt('Room password enter karein:');
-if(entered===null)return;
-if(entered!==room.password){
-alert('Wrong password!');
-return;
-}
-}
-
-message('Aap '+room.name+' mein enter ho gaye! (Demo)');
-}
-
-function joinByNumber(){
-let number=prompt('Room Number enter karein:');
-if(number===null || number.trim()==='')return;
-joinRoom(number.trim());
-}
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const royalDB = window.supabase.createClient("https://sxuxlvmjgddzdtxvmccp.supabase.co","sb_publishable_JjVYagHL_HB8vMVlmz10RQ_nrdxYpyl");
 </script>
 </body>
 </html>
+
