@@ -8,31 +8,35 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#160b2c;color:white;font-family:Arial}
-header{text-align:center;padding:18px;background:linear-gradient(120deg,#50148b,#b43acb)}
-header h1{color:#ffdc75;margin:4px}
-header p{margin:6px}
-nav{display:flex;overflow:auto;background:#291044;position:sticky;top:0;z-index:5}
-nav button{flex:1;min-width:75px;padding:13px 5px;background:none;border:0;color:white;font-weight:bold}
-nav button.active{background:#7130a4;color:#ffdf77}
-.page{display:none;padding:14px;max-width:650px;margin:auto}
+body{margin:0;background:#160b29;color:white;font-family:Arial,sans-serif}
+header{padding:18px;text-align:center;background:linear-gradient(120deg,#38105e,#a43bb5)}
+header h1{color:#ffdc77;margin:5px}
+nav{display:flex;overflow-x:auto;position:sticky;top:0;background:#29143e;z-index:10}
+nav button{border:0;background:none;color:white;padding:14px 12px;white-space:nowrap;font-weight:bold}
+nav button.active{background:#7540a0;color:#ffe18a}
+.page{display:none;padding:14px;max-width:720px;margin:auto}
 .page.active{display:block}
-h2{color:#ffdc75}
-.card,.room{background:#2b1745;border:1px solid #70438e;border-radius:14px;padding:15px;margin:12px 0}
-.banner{background:linear-gradient(120deg,#54218c,#a33bc0);padding:18px;border-radius:15px;text-align:center}
-.game{display:flex;align-items:center;gap:12px}
-.emoji{font-size:34px}
-.game button{margin-left:auto}
-button{cursor:pointer}
-.btn{background:#e8b947;color:#28133c;border:0;border-radius:9px;padding:11px 15px;font-weight:bold;margin:4px}
-input,select{width:100%;padding:12px;margin:7px 0;border:1px solid #9872b8;border-radius:8px;background:#190d2c;color:white}
-label{display:block;margin-top:10px;color:#f4d6ff}
-.small{color:#c9b9d9;font-size:13px}
-.tag{color:#ffdc76;font-size:12px}
-#notice{display:none;background:#44245e;padding:12px;border-radius:10px;margin:12px}
-.seats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.seat{background:#493064;border-radius:10px;padding:12px}
-footer{text-align:center;color:#bda9ce;padding:20px}
+h2,h3{color:#ffdc77}
+.card{background:#2c1943;border:1px solid #684487;border-radius:14px;padding:14px;margin:12px 0}
+.banner{background:linear-gradient(120deg,#54218c,#a43bb5);padding:18px;border-radius:15px;text-align:center}
+.btn{border:0;border-radius:9px;padding:11px 14px;margin:4px;background:#edc052;color:#28133c;font-weight:bold}
+.btn2{border:1px solid #b88ad3;border-radius:9px;padding:10px;margin:4px;background:#44265f;color:white}
+input,select{width:100%;padding:12px;margin:7px 0;border-radius:8px;border:1px solid #906bad;background:#1b102c;color:white}
+.small{font-size:12px;color:#c9b9d9}
+.item{display:flex;align-items:center;gap:12px}
+.item .emoji{font-size:34px}
+.item .details{flex:1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.shopitem{background:#34204d;border:1px solid #684486;border-radius:12px;padding:12px;text-align:center}
+.shopitem .emoji{font-size:32px}
+.shopitem h3{font-size:15px;margin:8px 0}
+.shopitem p{font-size:12px;color:#d3c1e2}
+.shopitem button{width:100%}
+.seats{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.seat{background:#493064;padding:10px;border-radius:9px}
+#notice{display:none;margin:12px;padding:12px;border-radius:9px;background:#49305f}
+footer{text-align:center;padding:20px;color:#bca9cc}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -40,156 +44,258 @@ footer{text-align:center;color:#bda9ce;padding:20px}
 <header>
 <h1>👑 YALLA ROYAL</h1>
 <p>🎮 Play • 🎤 Voice • 👑 Royal Family</p>
-<p>💎 <span id="diamonds">Loading</span> Diamonds</p>
+<p>💎 Diamonds: <span id="diamonds">—</span> | 🪙 Coins: <span id="coins">—</span></p>
 </header>
 
 <nav>
-<button class="active" onclick="page('games',this)">🎲 Games</button>
-<button onclick="page('rooms',this)">🎤 Rooms</button>
-<button onclick="page('friends',this)">👥 Friends</button>
-<button onclick="page('wallet',this)">💎 Wallet</button>
-<button onclick="page('profile',this)">👤 Profile</button>
-<button onclick="page('owner',this)">👑 Owner</button>
+<button class="active" onclick="showPage('games',this)">🎲 Games</button>
+<button onclick="showPage('rooms',this)">🎤 Rooms</button>
+<button onclick="showPage('friends',this)">👥 Friends</button>
+<button onclick="showPage('wallet',this)">💎 Wallet</button>
+<button onclick="showPage('shop',this)">🛍️ Shop</button>
+<button onclick="showPage('profile',this)">👤 Profile</button>
+<button onclick="showPage('owner',this)">👑 Owner</button>
 </nav>
 
 <div id="notice"></div>
 
 <section id="games" class="page active">
-<div class="banner">
-<h2>Welcome to YALLA ROYAL 👑</h2>
-<p>Your Royal Gaming World</p>
-</div>
+<div class="banner"><h2>Welcome to YALLA ROYAL 👑</h2><p>Your Royal Gaming World</p></div>
 <h2>🎲 Ludo Games</h2>
-<div class="card game"><span class="emoji">🎲</span><div><b>Classic Ludo</b><p class="small">Classic multiplayer Ludo</p></div><button class="btn" onclick="demo('Classic Ludo')">Play</button></div>
-<div class="card game"><span class="emoji">⚡</span><div><b>Quick Ludo</b><p class="small">Fast Ludo match</p></div><button class="btn" onclick="demo('Quick Ludo')">Play</button></div>
-<div class="card game"><span class="emoji">🏹</span><div><b>Arrow</b><p class="small">Arrow game</p></div><button class="btn" onclick="demo('Arrow')">Play</button></div>
-<div class="card game"><span class="emoji">🖋️</span><div><b>Private Ink Box</b><p class="small">Private game room</p></div><button class="btn" onclick="demo('Private Ink Box')">Play</button></div>
+<div class="card item"><span class="emoji">🎲</span><div class="details"><b>Classic Ludo</b><p class="small">Classic multiplayer Ludo</p></div><button class="btn" onclick="demo('Classic Ludo')">Play</button></div>
+<div class="card item"><span class="emoji">⚡</span><div class="details"><b>Quick Ludo</b><p class="small">Fast Ludo match</p></div><button class="btn" onclick="demo('Quick Ludo')">Play</button></div>
+<div class="card item"><span class="emoji">🏹</span><div class="details"><b>Arrow</b><p class="small">Arrow game</p></div><button class="btn" onclick="demo('Arrow')">Play</button></div>
+<div class="card item"><span class="emoji">🖋️</span><div class="details"><b>Private Ink Box</b><p class="small">Private game room</p></div><button class="btn" onclick="demo('Private Ink Box')">Play</button></div>
 </section>
 
 <section id="rooms" class="page">
 <div class="banner"><h2>🎤 Royal Voice Rooms</h2><p>Meet your friends</p></div>
-<button class="btn" onclick="document.getElementById('createBox').style.display='block'">＋ Create Room</button>
-<button class="btn" onclick="joinNumber()">Join by Number</button>
-<div id="createBox" class="card" style="display:none">
-<h2>Create Room</h2>
-<label>Room Name</label><input id="roomName" placeholder="Room name">
-<label>Room Type</label>
-<select id="roomType" onchange="passwordField()">
-<option>Public</option><option>Private</option>
-</select>
-<div id="passwordArea" style="display:none">
-<label>Password</label><input id="roomPassword" type="password">
-</div>
+<button class="btn" onclick="document.getElementById('createRoom').style.display='block'">＋ Create Room</button>
+<button class="btn2" onclick="joinByNumber()">Join by Number</button>
+<div id="createRoom" class="card" style="display:none">
+<h3>Create Room</h3>
+<input id="roomName" placeholder="Room name">
+<select id="roomType" onchange="togglePassword()"><option>Public</option><option>Private</option></select>
+<div id="passwordBox" style="display:none"><input id="roomPassword" type="password" placeholder="Room password"></div>
 <label>Mic Seats</label>
-<select id="micSeats"><option>10</option><option>15</option></select>
-<button class="btn" onclick="makeRoom()">Create</button>
-<button class="btn" onclick="document.getElementById('createBox').style.display='none'">Cancel</button>
+<select id="micCount"><option>10</option><option>15</option></select>
+<button class="btn" onclick="createRoom()">Create</button>
 </div>
-<h2>🔥 Hot Rooms</h2>
+<h2>🔥 Rooms</h2>
 <div id="roomList"><p class="small">No rooms yet.</p></div>
-<div class="small">Mic room layout demo hai. Live voice calling abhi connected nahi.</div>
+<p class="small">Room aur mic seats ka interface demo hai. Live voice ke liye voice service connect karni hogi.</p>
 </section>
 
 <section id="friends" class="page">
 <h2>👥 Royal Friends</h2>
-<div class="card"><p>Friends list</p><p class="small">Online friends aur private chat ka feature yahan add hoga.</p></div>
-<div class="card"><h3>💬 Chat</h3><input placeholder="Player ID"><button class="btn" onclick="demo('Chat')">Open Chat</button></div>
+<div class="card">
+<h3>Find Friends</h3>
+<input placeholder="Enter Player ID">
+<button class="btn" onclick="demo('Friend search')">Search</button>
+</div>
+<div class="card"><h3>💬 Messages</h3><p class="small">Private chat aur online friends backend connect hone par kaam karenge.</p><button class="btn" onclick="demo('Messages')">Open Messages</button></div>
 </section>
 
 <section id="wallet" class="page">
 <h2>💎 Royal Wallet</h2>
-<div class="card"><h3>💎 Diamonds: <span id="walletDiamonds">Loading</span></h3><h3>🪙 Coins</h3><p class="small">Wallet balance Supabase profile se read karne ki koshish hogi.</p></div>
-<div class="card"><h3>🎁 Send Gift</h3><input id="giftPlayer" placeholder="Receiver Player ID"><input id="giftAmount" type="number" placeholder="Diamond amount"><button class="btn" onclick="demo('Gift transfer')">Send Gift</button><p class="small">Transfer abhi demo hai; database mein diamonds transfer nahi honge.</p></div>
+<div class="card"><h3>💎 Diamonds: <span id="walletDiamonds">—</span></h3><h3>🪙 Coins: <span id="walletCoins">—</span></h3></div>
+<div class="card">
+<h3>🎁 Send Diamonds</h3>
+<input id="receiverId" placeholder="Receiver Player ID">
+<input id="sendAmount" type="number" min="1" placeholder="Diamond amount">
+<button class="btn" onclick="demo('Diamond transfer')">Send Gift</button>
+<p class="small">Real transfer secure server-side transaction se hoga.</p>
+</div>
+</section>
+
+<section id="shop" class="page">
+<div class="banner"><h2>🛍️ ROYAL SHOP</h2><p>Choose your Royal items</p></div>
+<div class="card">
+<input id="shopSearch" placeholder="🔎 Search items..." oninput="filterShop()">
+<select id="shopCategory" onchange="filterShop()">
+<option value="all">All Categories</option>
+<option value="flags">Flag Shop</option>
+<option value="diamonds">Diamond Shop</option>
+<option value="coins">Coin Shop</option>
+<option value="dice">Dice Shop</option>
+<option value="themes">Theme Shop</option>
+<option value="brownvip">Brown VIP Shop</option>
+<option value="vip">VIP Shop</option>
+<option value="frames">Frame Shop</option>
+<option value="gifts">Gift Shop</option>
+<option value="cards">Card Shop</option>
+<option value="effects">Entry Effects</option>
+<option value="avatars">Avatar Shop</option>
+<option value="decor">Room Decorations</option>
+</select>
+</div>
+<div id="shopGrid" class="grid"></div>
+<p class="small">Shop purchases abhi demo hain. Real payment aur item delivery ke liye secure payment aur server integration zaroori hai.</p>
 </section>
 
 <section id="profile" class="page">
 <h2>👤 Player Profile</h2>
 <div class="card">
-<h3 id="playerName">YALLA ROYAL Player</h3>
+<h2 id="playerName">YALLA ROYAL Player</h2>
 <p>Player ID: <span id="playerId">Not loaded</span></p>
-<p>Country Flag: <select id="flag"><option>🇦🇪 UAE</option><option>🇵🇰 Pakistan</option><option>🇮🇳 India</option><option>🇸🇦 Saudi Arabia</option><option>🇧🇩 Bangladesh</option><option>🇶🇦 Qatar</option><option>🇰🇼 Kuwait</option><option>🇴🇲 Oman</option><option>🇺🇸 USA</option><option>🇬🇧 UK</option></select></p>
+<p>Country: <span id="flagView">🇦🇪 UAE</span></p>
 <p>VIP Level: <span id="vipLevel">—</span></p>
 <p>Crown Level: <span id="crownLevel">—</span></p>
-<p class="tag" id="ownerTag"></p>
+<p id="ownerTag"></p>
 </div>
-<div class="card"><h3>⚙️ Settings</h3><button class="btn" onclick="demo('Settings')">Settings</button><button class="btn" onclick="demo('Notifications')">Notifications</button></div>
+<div class="card">
+<h3>🌍 Country Flag</h3>
+<select id="countryFlag" onchange="changeFlag()">
+<option>🇦🇪 UAE</option><option>🇵🇰 Pakistan</option><option>🇮🇳 India</option>
+<option>🇸🇦 Saudi Arabia</option><option>🇧🇩 Bangladesh</option>
+<option>🇶🇦 Qatar</option><option>🇰🇼 Kuwait</option><option>🇴🇲 Oman</option>
+<option>🇺🇸 USA</option><option>🇬🇧 UK</option>
+</select>
+<button class="btn" onclick="demo('Profile update')">Save Profile</button>
+</div>
+<div class="card">
+<h3>⚙️ Settings</h3>
+<button class="btn2" onclick="demo('Account settings')">Account</button>
+<button class="btn2" onclick="demo('Sound settings')">Sound</button>
+<button class="btn2" onclick="demo('Notifications')">Notifications</button>
+<button class="btn2" onclick="demo('Privacy settings')">Privacy</button>
+</div>
 </section>
 
 <section id="owner" class="page">
-<div class="banner"><h2>👑 Royal Owner Panel</h2><p>Owner ID: 123</p><p>Royal Crown Level 5</p></div>
+<div class="banner"><h2>👑 ROYAL OWNER</h2><p>Owner ID: 123 • Crown Level 5</p></div>
 <div class="card">
-<h3>👑 Owner Authority</h3>
-<p>Owner profile verification: <span id="ownerVerified">Checking...</span></p>
-<p>Owner Crown: Level 5</p>
-<p>Owner unlimited diamonds / free purchases: database permission aur secure server logic se activate honge; sirf screen par dikhana kaafi nahi.</p>
+<h3>Owner Profile</h3>
+<p>Verification: <span id="ownerVerified">Not connected</span></p>
+<p>Royal Crown: Level 5</p>
+<p class="small">Unlimited balance aur free purchasing secure server par enforce honge.</p>
 </div>
 <div class="card">
 <h3>🏢 Agency Management</h3>
 <input id="agencyPlayer" placeholder="Agency member Player ID">
 <input id="agencyName" placeholder="Agency name">
-<button class="btn" onclick="demo('Agency assignment')">Assign Agency</button>
-<p class="small">Agency assignment sirf secure Owner permission se hoga.</p>
+<button class="btn" onclick="demo('Assign Agency')">Assign Agency</button>
+<button class="btn2" onclick="demo('Remove Agency')">Remove Agency</button>
+<p class="small">Agency tag sirf Owner assign/remove karega. Server-side permission zaroori hai.</p>
+</div>
+<div class="card">
+<h3>✨ Royal Features</h3>
+<p>Royal Frame • Glowing Name • Crown Animation • Special Badge • Entry Effect • Exclusive Gifts</p>
+<button class="btn" onclick="demo('Owner styling')">Manage Styling</button>
 </div>
 </section>
 
 <footer>👑 YALLA ROYAL • Royal Gaming World</footer>
 
 <script>
-const royalDB = window.supabase.createClient(
- "https://sxuxlvmjgddzdtxvmccp.supabase.co",
- "sb_publishable_JjVYagHL_HB8vMVlmz10RQ_nrdxYpyl"
-);
+/*
+  Supabase connection:
+  Apne Supabase Project Settings > API se asli Project URL
+  aur Publishable Key yahan lagayein.
+*/
+const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY";
+let royalDB = null;
 
-function page(id,btn){
- document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
- btn.classList.add('active');
+if(window.supabase && SUPABASE_URL.startsWith("https://") &&
+   !SUPABASE_URL.includes("PASTE_") && !SUPABASE_KEY.includes("PASTE_")){
+  royalDB = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 }
-function notice(t){
+
+function showPage(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+}
+function notice(message){
  const n=document.getElementById('notice');
- n.textContent=t;n.style.display='block';
+ n.textContent=message;n.style.display='block';
  window.scrollTo({top:0,behavior:'smooth'});
  setTimeout(()=>n.style.display='none',3500);
 }
-function demo(t){notice(t+' abhi demo mode mein hai.');}
+function demo(name){notice(name+' abhi demo mode mein hai.');}
 
-async function loadOwnerProfile(){
- try{
-  const {data,error}=await royalDB.from('profiles').select('*').eq('id','123').maybeSingle();
-  if(error) throw error;
-  if(!data){document.getElementById('ownerVerified').textContent='Profile read nahi ho saka';return;}
-  document.getElementById('playerId').textContent=data.player_id ?? data.id ?? '123';
-  document.getElementById('playerName').textContent=data.display_name ?? 'YALLA ROYAL Owner';
-  document.getElementById('diamonds').textContent=data.diamonds ?? data.diamond_balance ?? '—';
-  document.getElementById('walletDiamonds').textContent=data.diamonds ?? data.diamond_balance ?? '—';
-  document.getElementById('vipLevel').textContent=data.vip_level ?? '—';
-  document.getElementById('crownLevel').textContent=data.crown_level ?? '—';
-  document.getElementById('ownerVerified').textContent=data.owner_verified ? 'Verified' : 'Not verified';
-  document.getElementById('ownerTag').textContent=data.owner_tag ? '👑 VERIFIED OWNER' : '';
- }catch(e){
-  document.getElementById('ownerVerified').textContent='Supabase access/policy check required';
-  document.getElementById('diamonds').textContent='—';
-  document.getElementById('walletDiamonds').textContent='—';
- }
+const shopItems=[
+{cat:'flags',emoji:'🇦🇪',name:'UAE Flag',desc:'Country profile flag',price:'100 Diamonds'},
+{cat:'flags',emoji:'🇵🇰',name:'Pakistan Flag',desc:'Country profile flag',price:'100 Diamonds'},
+{cat:'flags',emoji:'🇮🇳',name:'India Flag',desc:'Country profile flag',price:'100 Diamonds'},
+{cat:'flags',emoji:'🇸🇦',name:'Saudi Flag',desc:'Country profile flag',price:'100 Diamonds'},
+{cat:'flags',emoji:'🇶🇦',name:'Qatar Flag',desc:'Country profile flag',price:'100 Diamonds'},
+{cat:'diamonds',emoji:'💎',name:'Diamond Pack S',desc:'100 Diamonds',price:'Demo package'},
+{cat:'diamonds',emoji:'💎',name:'Diamond Pack M',desc:'500 Diamonds',price:'Demo package'},
+{cat:'diamonds',emoji:'💎',name:'Diamond Pack L',desc:'1000 Diamonds',price:'Demo package'},
+{cat:'diamonds',emoji:'💎',name:'Diamond Pack XL',desc:'5000 Diamonds',price:'Demo package'},
+{cat:'coins',emoji:'🪙',name:'Coin Pack S',desc:'1000 Coins',price:'Demo package'},
+{cat:'coins',emoji:'🪙',name:'Coin Pack M',desc:'5000 Coins',price:'Demo package'},
+{cat:'coins',emoji:'🪙',name:'Coin Pack L',desc:'10000 Coins',price:'Demo package'},
+{cat:'dice',emoji:'🎲',name:'Classic Dice',desc:'Classic dice design',price:'200 Diamonds'},
+{cat:'dice',emoji:'🎲',name:'Golden Dice',desc:'Golden dice design',price:'500 Diamonds'},
+{cat:'dice',emoji:'✨',name:'Diamond Dice',desc:'Diamond dice design',price:'1000 Diamonds'},
+{cat:'dice',emoji:'👑',name:'Royal Dice',desc:'Exclusive royal design',price:'2000 Diamonds'},
+{cat:'themes',emoji:'🎨',name:'Royal Theme',desc:'Royal profile theme',price:'500 Diamonds'},
+{cat:'themes',emoji:'🌈',name:'Rainbow Theme',desc:'Colorful theme',price:'500 Diamonds'},
+{cat:'themes',emoji:'🌙',name:'Night Theme',desc:'Dark room theme',price:'500 Diamonds'},
+{cat:'themes',emoji:'✨',name:'Golden Theme',desc:'Golden profile theme',price:'1000 Diamonds'},
+{cat:'brownvip',emoji:'🤎',name:'Brown VIP 1',desc:'Brown VIP starter level',price:'Demo package'},
+{cat:'brownvip',emoji:'🤎',name:'Brown VIP 2',desc:'Brown VIP premium level',price:'Demo package'},
+{cat:'brownvip',emoji:'🤎',name:'Brown VIP 3',desc:'Brown VIP elite level',price:'Demo package'},
+{cat:'vip',emoji:'👑',name:'VIP 1',desc:'VIP badge and benefits',price:'Demo package'},
+{cat:'vip',emoji:'👑',name:'VIP 2',desc:'Premium VIP benefits',price:'Demo package'},
+{cat:'vip',emoji:'👑',name:'VIP 3',desc:'Royal VIP benefits',price:'Demo package'},
+{cat:'frames',emoji:'🖼️',name:'Gold Frame',desc:'Golden profile frame',price:'500 Diamonds'},
+{cat:'frames',emoji:'💜',name:'Royal Frame',desc:'Royal profile frame',price:'1000 Diamonds'},
+{cat:'frames',emoji:'💠',name:'Diamond Frame',desc:'Diamond profile frame',price:'1500 Diamonds'},
+{cat:'gifts',emoji:'🌹',name:'Rose Gift',desc:'Send a rose',price:'100 Diamonds'},
+{cat:'gifts',emoji:'🚗',name:'Royal Car Gift',desc:'Special animated gift',price:'1000 Diamonds'},
+{cat:'gifts',emoji:'🏰',name:'Royal Castle Gift',desc:'Luxury gift',price:'5000 Diamonds'},
+{cat:'cards',emoji:'🃏',name:'Royal Card',desc:'Special card design',price:'300 Diamonds'},
+{cat:'cards',emoji:'🎴',name:'Golden Card',desc:'Golden card design',price:'500 Diamonds'},
+{cat:'effects',emoji:'✨',name:'Golden Entry',desc:'Golden room entrance',price:'1000 Diamonds'},
+{cat:'effects',emoji:'🌟',name:'Star Entry',desc:'Star entrance effect',price:'1500 Diamonds'},
+{cat:'avatars',emoji:'🦁',name:'Lion Avatar',desc:'Royal avatar',price:'500 Diamonds'},
+{cat:'avatars',emoji:'👸',name:'Royal Avatar',desc:'Royal profile avatar',price:'700 Diamonds'},
+{cat:'decor',emoji:'🏰',name:'Royal Room',desc:'Royal room decoration',price:'1000 Diamonds'},
+{cat:'decor',emoji:'🌌',name:'Galaxy Room',desc:'Galaxy room background',price:'1500 Diamonds'}
+];
+
+function renderShop(){
+ const grid=document.getElementById('shopGrid');
+ grid.innerHTML='';
+ const category=document.getElementById('shopCategory').value;
+ const search=document.getElementById('shopSearch').value.toLowerCase();
+ shopItems.filter(x=>(category==='all'||x.cat===category)&&
+ (x.name.toLowerCase().includes(search)||x.desc.toLowerCase().includes(search)))
+ .forEach(x=>{
+  const card=document.createElement('div');card.className='shopitem';
+  const emoji=document.createElement('div');emoji.className='emoji';emoji.textContent=x.emoji;
+  const title=document.createElement('h3');title.textContent=x.name;
+  const desc=document.createElement('p');desc.textContent=x.desc;
+  const price=document.createElement('p');price.textContent=x.price;
+  const btn=document.createElement('button');btn.className='btn';btn.textContent='Purchase';
+  btn.onclick=()=>demo(x.name+' purchase');
+  card.append(emoji,title,desc,price,btn);grid.appendChild(card);
+ });
+ if(!grid.children.length)grid.textContent='No items found.';
 }
-loadOwnerProfile();
+function filterShop(){renderShop();}
+renderShop();
 
-let rooms=[],nextRoom=100001;
-function passwordField(){
- document.getElementById('passwordArea').style.display=
+function togglePassword(){
+ document.getElementById('passwordBox').style.display=
  document.getElementById('roomType').value==='Private'?'block':'none';
 }
-function makeRoom(){
+let rooms=[],nextRoom=100001;
+function createRoom(){
  const name=document.getElementById('roomName').value.trim();
  const type=document.getElementById('roomType').value;
  const password=document.getElementById('roomPassword').value;
- const seats=document.getElementById('micSeats').value;
+ const seats=document.getElementById('micCount').value;
  if(!name)return alert('Room name likhein.');
  if(type==='Private'&&!password)return alert('Password likhein.');
  rooms.push({number:nextRoom++,name,type,password,seats});
  renderRooms();
- document.getElementById('createBox').style.display='none';
+ document.getElementById('createRoom').style.display='none';
  document.getElementById('roomName').value='';
  document.getElementById('roomPassword').value='';
  notice('Room demo mein create ho gaya.');
@@ -197,10 +303,10 @@ function makeRoom(){
 function renderRooms(){
  const list=document.getElementById('roomList');list.innerHTML='';
  rooms.forEach(r=>{
-  const d=document.createElement('div');d.className='room';
+  const d=document.createElement('div');d.className='card';
   const title=document.createElement('b');title.textContent='🎤 '+r.name;
   const info=document.createElement('p');info.className='small';
-  info.textContent='Room: '+r.number+' | '+r.type+' | '+r.seats+' mic seats';
+  info.textContent='Room '+r.number+' | '+r.type+' | '+r.seats+' mic seats';
   const seats=document.createElement('div');seats.className='seats';
   for(let i=1;i<=Number(r.seats);i++){
    const s=document.createElement('span');s.className='seat';s.textContent='🎙️ '+i;seats.appendChild(s);
@@ -209,7 +315,7 @@ function renderRooms(){
   join.onclick=()=>joinRoom(r.number);
   d.append(title,info,seats,join);list.appendChild(d);
  });
- if(!rooms.length)list.innerHTML='<p class="small">No rooms yet.</p>';
+ if(!rooms.length)list.textContent='No rooms yet.';
 }
 function joinRoom(num){
  const r=rooms.find(x=>x.number===Number(num));
@@ -217,11 +323,40 @@ function joinRoom(num){
  if(r.type==='Private'&&prompt('Room password?')!==r.password)return alert('Wrong password.');
  notice('Room join demo successful. Live mic abhi connected nahi.');
 }
-function joinNumber(){
+function joinByNumber(){
  const n=prompt('Room number enter karein:');
  if(n)joinRoom(n.trim());
 }
+function changeFlag(){
+ document.getElementById('flagView').textContent=document.getElementById('countryFlag').value;
+ notice('Flag screen par update ho gaya. Profile save backend abhi connect nahi.');
+}
+
+async function loadOwnerProfile(){
+ if(!royalDB){
+  document.getElementById('ownerVerified').textContent='Supabase key configure nahi';
+  return;
+ }
+ try{
+  const {data,error}=await royalDB.from('profiles').select('*').eq('id','123').maybeSingle();
+  if(error)throw error;
+  if(!data){document.getElementById('ownerVerified').textContent='Owner profile not found';return;}
+  document.getElementById('playerId').textContent=data.player_id??data.id??'123';
+  document.getElementById('playerName').textContent=data.display_name??'YALLA ROYAL Owner';
+  document.getElementById('diamonds').textContent=data.diamonds??data.diamond_balance??'—';
+  document.getElementById('walletDiamonds').textContent=data.diamonds??data.diamond_balance??'—';
+  document.getElementById('coins').textContent=data.coins??'—';
+  document.getElementById('walletCoins').textContent=data.coins??'—';
+  document.getElementById('vipLevel').textContent=data.vip_level??'—';
+  document.getElementById('crownLevel').textContent=data.crown_level??'—';
+  document.getElementById('ownerVerified').textContent=data.owner_verified?'Verified':'Not verified';
+  document.getElementById('ownerTag').textContent=data.owner_tag?'👑 VERIFIED OWNER':'';
+ }catch(e){
+  document.getElementById('ownerVerified').textContent='Supabase access/policy check required';
+  console.error(e);
+ }
+}
+loadOwnerProfile();
 </script>
 </body>
 </html>
-
